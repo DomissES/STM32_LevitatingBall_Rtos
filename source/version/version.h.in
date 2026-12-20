@@ -1,0 +1,18 @@
+/**
+ * @file  version.h
+ * @brief Firmware version. Generated from version.h.in on every build, do not edit.
+ */
+
+#ifndef VERSION_H
+#define VERSION_H
+
+#define VERSION_MAJOR  @VERSION_MAJOR@
+#define VERSION_MINOR  @VERSION_MINOR@
+#define VERSION_PATCH  @VERSION_PATCH@
+#define VERSION_STRING "@GIT_DESCRIBE@"
+#define VERSION_COMMIT "@GIT_HASH@"
+
+extern const char version_string[]; /**< Full version, e.g. "v0.2.0-5-gd65df0b-dirty" */
+extern const char version_commit[]; /**< Short commit hash */
+
+#endif /* VERSION_H */
