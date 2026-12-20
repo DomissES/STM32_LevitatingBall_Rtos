@@ -36,6 +36,16 @@
             "name": "Docs",
             "configurePreset": "Debug",
             "targets": ["docs"]
+        },
+        {
+            "name": "Format",
+            "configurePreset": "Debug",
+            "targets": ["format"]
+        },
+        {
+            "name": "Tidy",
+            "configurePreset": "Debug",
+            "targets": ["tidy"]
         }
     ]
 }
