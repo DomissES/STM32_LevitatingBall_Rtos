@@ -3,6 +3,12 @@ cmake_minimum_required(VERSION 3.25)
 ##########------------------------------------------------------##########
 ##########                   Project settings                   ##########
 ##########------------------------------------------------------##########
+# Cross compiling: the toolchain file has to be set before project(). The presets
+# set it, this default covers configuring without them (e.g. an IDE kit).
+if(NOT CMAKE_TOOLCHAIN_FILE)
+    set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_SOURCE_DIR}/cmake/stm32-toolchain.cmake")
+endif()
+
 # The version is not set here, it comes from git tags (cmake/versioning.cmake).
 project(LevitatingBall_Rtos LANGUAGES C ASM)
 

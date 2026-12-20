@@ -1,0 +1,7 @@
+{
+    // Configure with the presets from CMakePresets.json, not with kits.
+    "cmake.useCMakePresets": "always",
+    // Configure only on request (CMake: Configure), not when the folder opens.
+    "cmake.configureOnOpen": false,
+    "cmake.configureOnEdit": false
+}
