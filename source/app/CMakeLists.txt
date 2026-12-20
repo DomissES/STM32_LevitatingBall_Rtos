@@ -8,6 +8,7 @@ target_link_libraries(app
     PUBLIC
         stm32cubemx # HAL headers and defines
         version
+        freertos_kernel
     PRIVATE
         project_warnings
 )

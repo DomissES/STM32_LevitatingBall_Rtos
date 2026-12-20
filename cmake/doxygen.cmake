@@ -16,6 +16,9 @@ set(DOXYGEN_EXTRACT_STATIC YES)
 set(DOXYGEN_SOURCE_BROWSER YES)
 set(DOXYGEN_CALL_GRAPH YES)
 set(DOXYGEN_GENERATE_LATEX NO)
-set(DOXYGEN_EXCLUDE "${CMAKE_SOURCE_DIR}/source/vendor")
+set(DOXYGEN_EXCLUDE
+    "${CMAKE_SOURCE_DIR}/source/vendor"
+    "${CMAKE_SOURCE_DIR}/source/third_party"
+)
 
 doxygen_add_docs(docs "${CMAKE_SOURCE_DIR}/source" COMMENT "Generating documentation")

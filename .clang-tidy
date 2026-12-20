@@ -23,7 +23,7 @@ ExtraArgs:
 
 WarningsAsErrors: ""
 HeaderFilterRegex: ".*source/.*"
-ExcludeHeaderFilterRegex: ".*source/vendor/.*"
+ExcludeHeaderFilterRegex: ".*source/(vendor|third_party)/.*"
 FormatStyle: none
 
 CheckOptions:

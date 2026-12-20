@@ -31,13 +31,16 @@ add_subdirectory(source/vendor/cmake/stm32cubemx SYSTEM)
 ##########------------------------------------------------------##########
 ##########                       FreeRTOS                       ##########
 ##########------------------------------------------------------##########
-# Add your own kernel here, before the project code, e.g.:
-#   add_library(freertos_config INTERFACE)
-#   target_include_directories(freertos_config SYSTEM INTERFACE source/config)
-#   set(FREERTOS_PORT GCC_ARM_CM4F CACHE STRING "FreeRTOS port")
-#   set(FREERTOS_HEAP 4 CACHE STRING "FreeRTOS heap implementation (1-5)")
-#   add_subdirectory(free_rtos)
-# then link "freertos_kernel" to the libraries that use it.
+# Based on source/third_party/free_rtos/examples/cmake_example.
+# The kernel reads FreeRTOSConfig.h through the "freertos_config" target.
+add_library(freertos_config INTERFACE)
+target_include_directories(freertos_config SYSTEM INTERFACE source/rtos/config)
+
+set(FREERTOS_PORT GCC_ARM_CM4F CACHE STRING "FreeRTOS port")
+set(FREERTOS_HEAP 4 CACHE STRING "FreeRTOS heap implementation (1-5)")
+
+# Provides the "freertos_kernel" static library.
+add_subdirectory(source/third_party/free_rtos SYSTEM)
 
 ##########------------------------------------------------------##########
 ##########                     Project code                     ##########
@@ -51,7 +54,7 @@ add_subdirectory(source)
 # WHOLE_ARCHIVE: the linker normally skips archive members nobody asks for, so
 # HAL callbacks and IRQ handlers defined in a static library would silently lose
 # to the weak defaults. Unused code is still removed by --gc-sections.
-target_link_libraries(${TARGET_MAIN} "$<LINK_LIBRARY:WHOLE_ARCHIVE,app>")
+target_link_libraries(${TARGET_MAIN} "$<LINK_LIBRARY:WHOLE_ARCHIVE,app,rtos>")
 
 ##########------------------------------------------------------##########
 ##########                    Build artifacts                   ##########
